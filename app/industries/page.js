@@ -3,9 +3,9 @@ import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
 import { INDUSTRIES } from '@/lib/data/industries'
 import { ArrowUpRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Industries — D2C Categories We Engineer', description: 'Fashion, Beauty, Skincare, Supplements, Electronics, Home Decor, Apparel — category-specific Profit Engineering playbooks.' }
-
+export const metadata = pageMetadata({"title":"D2C Growth by Industry: Fashion, Beauty, Skincare & More","path":"/industries","description":"Category-specific Profit Engineering playbooks for fashion, beauty, skincare, supplements, electronics, home decor and apparel D2C brands."})
 export default function IndustriesIndex() {
   return (
     <main className="bg-background text-heading min-h-screen">

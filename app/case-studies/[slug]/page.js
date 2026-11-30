@@ -3,9 +3,10 @@ import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
 import { CASE_STUDIES, getCaseStudy } from '@/lib/data/case-studies'
 import { notFound } from 'next/navigation'
+import { pageMetadata, clampDescription } from '@/lib/seo/metadata'
 
 export async function generateStaticParams() { return CASE_STUDIES.map(c => ({ slug: c.slug })) }
-export async function generateMetadata({ params }) { const p = await params; const c = getCaseStudy(p.slug); return c ? { title: c.hero, description: c.overview } : {} }
+export async function generateMetadata({ params }) { const p = await params; const c = getCaseStudy(p.slug); return c ? pageMetadata({ title: `${c.industry} Case Study: ${c.hero}`, absoluteTitle: true, path: `/case-studies/${c.slug}`, description: clampDescription(c.overview) }) : {} }
 
 export default async function CaseStudyPage({ params }) {
   const p = await params; const c = getCaseStudy(p.slug); if (!c) return notFound()

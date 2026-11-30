@@ -1,8 +1,8 @@
 import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Scale Engineering™', description: 'The 5th pillar of Profit Engineering. Systems, forecasting and automation for compound, profitable scale.' }
-
+export const metadata = pageMetadata({"title":"Scale Engineering™: Scaling D2C Ad Spend Profitably","path":"/scale-engineering","description":"Scale Engineering™, the fifth pillar of Profit Engineering: budget frameworks, creative velocity, forecasting and automation for profitable D2C scale."})
 export default function ScaleEngineeringPage() {
   const items = [{t:'Scaling Systems',d:'Documented playbooks for each growth stage — ₹10L, ₹1Cr, ₹5Cr / month.'},{t:'Budget Frameworks',d:'Contribution-margin-linked budget scaling. No more scaling into losses.'},{t:'Creative Velocity',d:'Creative pipeline: 9 net-new per week, structured for compound testing.'},{t:'Forecasting',d:'Weekly forecasting model that ties spend, revenue, contribution and cash flow.'},{t:'Automation',d:'From reporting to bid adjustments to inventory replenishment.'}]
   return (

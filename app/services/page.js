@@ -3,9 +3,9 @@ import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
 import { SERVICES } from '@/lib/data/services'
 import { ArrowUpRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Services — Full-Stack D2C Growth', description: 'Meta Ads, Google Ads, CRO, Shopify, Retention, Marketplace — engineered around your unit economics. Explore all services.' }
-
+export const metadata = pageMetadata({"title":"D2C Growth Services: Performance Marketing, CRO & More","path":"/services","description":"Meta Ads, Google Ads, CRO, Shopify, retention and marketplace growth for D2C brands, each engineered around unit economics, not vanity metrics."})
 export default function ServicesIndex() {
   return (
     <main className="bg-background text-heading min-h-screen">

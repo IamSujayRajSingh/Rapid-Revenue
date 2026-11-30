@@ -3,9 +3,9 @@ import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
 import { BLOGS, BLOG_CATEGORIES } from '@/lib/data/blogs'
 import { ArrowUpRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Blog — D2C Growth & Profit Engineering Insights', description: 'Long-form essays on Profit Engineering, Meta Ads, Google Ads, CRO, RTO reduction, retention and scaling for Indian D2C brands.' }
-
+export const metadata = pageMetadata({"title":"D2C Growth & Profit Engineering Blog","path":"/blog","description":"Practical guides on Profit Engineering, Meta Ads, CRO, RTO reduction, contribution margin, retention and scaling for Indian D2C brands."})
 export default function BlogIndex() {
   return (
     <main className="bg-background text-heading min-h-screen">

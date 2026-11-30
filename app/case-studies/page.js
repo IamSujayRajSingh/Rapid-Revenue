@@ -3,9 +3,9 @@ import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
 import { CASE_STUDIES } from '@/lib/data/case-studies'
 import { ArrowUpRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Case Studies — Real Results', description: 'Real D2C brands. Real results. Detailed case studies of profitable scaling through Profit Engineering™.' }
-
+export const metadata = pageMetadata({"title":"D2C Case Studies","path":"/case-studies","description":"D2C case studies showing how Profit Engineering™ is applied to unit economics, RTO, retention and scaling across Indian ecommerce categories."})
 export default function CaseStudiesIndex() {
   return (
     <main className="bg-background text-heading min-h-screen">

@@ -3,9 +3,10 @@ import CTASection from '@/components/site/cta-section'
 import { INDUSTRIES, getIndustry } from '@/lib/data/industries'
 import { AlertCircle, Compass, TrendingUp } from 'lucide-react'
 import { notFound } from 'next/navigation'
+import { pageMetadata, clampDescription } from '@/lib/seo/metadata'
 
 export async function generateStaticParams() { return INDUSTRIES.map(i => ({ slug: i.slug })) }
-export async function generateMetadata({ params }) { const p = await params; const i = getIndustry(p.slug); return i ? { title: i.title, description: i.tagline } : {} }
+export async function generateMetadata({ params }) { const p = await params; const i = getIndustry(p.slug); return i ? pageMetadata({ title: `D2C Growth for ${i.title}`, path: `/industries/${i.slug}`, description: clampDescription(`${i.tagline} How Rapid Revenue applies Profit Engineering™ to ${i.title.toLowerCase()}: common problems, our approach and the metrics we move.`) }) : {} }
 
 export default async function IndustryPage({ params }) {
   const p = await params; const i = getIndustry(p.slug); if (!i) return notFound()

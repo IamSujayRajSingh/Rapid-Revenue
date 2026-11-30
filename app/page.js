@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Sparkles, Brain, MessageSquareText, MousePointerClick, TrendingUp, Rocket, Check, X, LineChart, ShieldCheck, Target, Zap, ChevronDown, ArrowUpRight } from 'lucide-react'
 import SectionLabel from '@/components/site/section-label'
 import CTASection from '@/components/site/cta-section'
+import FounderIntro from '@/components/founder/founder-intro'
 import { SITE } from '@/lib/site-config'
 
 function Hero() {
@@ -189,7 +190,7 @@ function FeaturedProducts() {
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-heading overflow-x-hidden">
-      <Hero /><Marquee /><Philosophy /><Framework /><Services /><FeaturedProducts /><CTASection />
+      <Hero /><Marquee /><Philosophy /><Framework /><FounderIntro /><Services /><FeaturedProducts /><CTASection />
     </main>
   )
 }

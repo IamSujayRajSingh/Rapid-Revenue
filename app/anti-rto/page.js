@@ -2,9 +2,9 @@ import PageHero from '@/components/site/page-hero'
 import FAQ from '@/components/site/faq'
 import { SITE } from '@/lib/site-config'
 import { ArrowRight, FileText, Workflow, MessageSquareText, Calculator, LayoutTemplate } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Anti-RTO Engine™ — Reduce Return-to-Origin Losses', description: 'The complete implementation toolkit for reducing Return-to-Origin (RTO) losses. Templates, SOPs, scripts, calculators, frameworks.' }
-
+export const metadata = pageMetadata({"title":"Anti-RTO Engine™: Reduce Return-to-Origin (RTO) Losses","path":"/anti-rto","description":"An implementation toolkit for Indian D2C brands to reduce Return-to-Origin losses with templates, SOPs, WhatsApp scripts, calculators and frameworks."})
 export default function AntiRtoPage() {
   const features = [{icon:LayoutTemplate,t:'Templates',d:'Order confirmation, address verification, prepaid nudge, WhatsApp scripts.'},{icon:Workflow,t:'SOPs',d:'End-to-end operating procedures for fulfilment, courier, CX and reverse logistics.'},{icon:MessageSquareText,t:'Scripts',d:'Verbatim scripts for WhatsApp confirmation, address correction, delivery ETA.'},{icon:Calculator,t:'Calculators',d:'RTO cost model, prepaid conversion ROI, break-even by SKU.'},{icon:FileText,t:'Frameworks',d:'The five-layer Anti-RTO Engine™ framework — payment mix, address, delivery, expectation, ops.'}]
   const faqs = [{q:'What is RTO?',a:'Return to Origin — when a shipped order comes back undelivered. Common in Indian ecommerce, especially COD-heavy categories.'},{q:'Who is Anti-RTO Engine™ for?',a:'D2C, Shopify and ecommerce brands with RTO above 15% — particularly fashion, apparel, home decor, supplements.'},{q:'How much can I reduce RTO?',a:'Brands typically reduce RTO by 30–50% within 90 days of implementation. Individual results vary.'},{q:'Is this a course or a toolkit?',a:'A toolkit — templates, SOPs, scripts, calculators and frameworks you deploy in your ops.'},{q:'Does it guarantee results?',a:'No. Anti-RTO Engine™ helps you reduce RTO losses through systems, SOPs and operational improvements — not hacks or unrealistic guarantees.'}]

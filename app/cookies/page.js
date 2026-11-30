@@ -1,7 +1,7 @@
 import PageHero from '@/components/site/page-hero'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Cookies Policy', description: 'How Rapid Revenue uses cookies and similar technologies.' }
-
+export const metadata = pageMetadata({"title":"Cookies Policy","path":"/cookies","description":"How the Rapid Revenue website uses essential, analytics and marketing cookies, and how you can control them."})
 export default function CookiesPage() {
   return (
     <main className="bg-background text-heading min-h-screen">

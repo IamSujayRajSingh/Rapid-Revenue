@@ -90,7 +90,7 @@ export default function EvidenceGallery() {
       <div id="evidence-grid" className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map(item => (
           <article key={item.id} className="flex flex-col rounded-3xl border border-border bg-card p-4 shadow-sm">
-            <button type="button" onClick={event => openItem(item, event)} aria-haspopup="dialog" aria-label={`Expand ${item.title}${item.approved ? '' : ' placeholder'}`} className="group relative w-full rounded-2xl text-left">
+            <button type="button" data-track="portfolio_evidence_open" onClick={event => openItem(item, event)} aria-haspopup="dialog" aria-label={`Expand ${item.title}${item.approved ? '' : ' placeholder'}`} className="group relative w-full rounded-2xl text-left">
               <EvidenceVisual item={item} />
               <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-primary transition-colors group-hover:bg-highlight"><Expand className="h-4 w-4" aria-hidden="true" /></span>
             </button>

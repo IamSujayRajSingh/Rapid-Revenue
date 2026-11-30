@@ -1,6 +1,7 @@
 # Local Website Repair Report
 
-Last updated: 2026-11-15. Machine: Windows 11, Node.js 26.13.1, Git 2.56. No secret values
+Last updated: 2026-11-20. Latest work: Premium Blue Soft UI colour update (see final section).
+Machine: Windows 11, Node.js 26.13.1, Git 2.56. No secret values
 appear in this report.
 
 ## Current stack
@@ -294,3 +295,243 @@ On 2026-11-17 the owner pasted a build log again (09:14–09:16 UTC on 2026-11-1
 `opennextjs-cloudflare build`) and ends with "Could not find compiled Open Next config". So no build
 of `main` has been seen to fail with a known cause. Next step: start a fresh build of `main`
 (Retry build on the `main` deployment, or a new push) and read that log if it fails.
+
+## Premium Blue Soft UI colour update — 2026-11-20
+
+### Scope and findings
+
+- Local branch: `codex/premium-blue-theme`, based on `687195e`. The working tree was clean
+  before this task. Changes are uncommitted; nothing was pushed or deployed.
+- Inspected project instructions, both READMEs, package scripts and Yarn lockfile, framework
+  and Cloudflare configuration, page/component source, API implementation, environment-variable
+  references and previous repair history. There are no standalone lint, typecheck or test scripts.
+- The original Emergent export now runs Next.js 15.5.29 / React 18 / Tailwind 3, with a local API
+  implementation and Cloudflare D1 storage. Admin authentication remains the existing password
+  flow. Calendly, WhatsApp and product destinations remain external links.
+- Existing CSS variables were largely bypassed by hardcoded dark Tailwind classes. Updated the
+  central palette and connected those classes to semantic Tailwind tokens. Individual JSX edits
+  are colour values/classes only; no markup was rebuilt.
+- White cards, light input surfaces, navy headings, slate body text, blue buttons and hover
+  states now apply across public pages, library states, navigation, footer, admin forms and
+  modals. Existing decorative gradients, grids, glows and charts use blue/light colours.
+- Updated the standalone calculator report's existing CSS and the browser theme-colour value.
+  SEO titles, descriptions, canonical tags, structured data and tracking configuration are unchanged.
+- No sections, content, routes, links, images, dependencies, breakpoints, spacing, fonts, sizes,
+  radii, animations, calculation logic or event handlers changed. No external settings or
+  environment files changed. No new components or visual elements were added.
+
+### Final palette
+
+| Use | Colour | Value |
+| --- | --- | --- |
+| Primary background | Ice White | `#F5F7FA` |
+| Secondary surface | Cloud Grey | `#E7ECF4` |
+| Cards | Pure White | `#FFFFFF` |
+| Accent / primary buttons | Royal Blue | `#1C4FD1` |
+| Primary hover | Deep Royal Blue | `#1742B5` |
+| Headings | Midnight Navy | `#101A32` |
+| Body text | Slate Grey | `#526078` |
+| Soft highlights | Light Blue | `#A6C8FF` |
+| Borders | Soft Grey | `#DDE5EF` |
+| Existing shadows | Muted navy | `rgba(16,26,50,0.08)` |
+| Existing glow | Soft blue | `rgba(28,79,209,0.10)` |
+
+RGB channels in `app/globals.css` are referenced by the existing Tailwind theme, allowing
+opacity variants without duplicating the palette. White foregrounds are retained on blue CTAs.
+
+### Preserved colour exceptions
+
+- Logo and favicon files are unchanged. Removed the logo's old CSS `invert` filter to display
+  its original black artwork against the light background; its crop and dimensions are unchanged.
+- WhatsApp green `#25D366` and its white floating-button icon are preserved.
+- Error/destructive red, success green, warning amber, status indicators and calculator
+  positive/negative/warning tones retain their meaning. Pale semantic text was darkened to
+  red/emerald/amber 700 for light-surface readability. Profit/loss chart/report colours are
+  `#047857` and `#B91C1C`; the improved-path series remains green.
+- The original noise texture and all asset bytes are unchanged. Shadow geometry and animation
+  settings are unchanged; shadow colour changes apply only to elements that already had shadows.
+
+### Modified files (41)
+
+Central theme and report:
+
+- `app/globals.css`
+- `tailwind.config.js`
+- `FIX_REPORT.md`
+
+Shared site and root layout:
+
+- `app/layout.js`
+- `components/site/cta-section.js`
+- `components/site/faq.js`
+- `components/site/footer.js`
+- `components/site/logo.js`
+- `components/site/nav.js`
+- `components/site/page-hero.js`
+- `components/site/section-label.js`
+- `components/site/sticky-cta.js`
+
+Existing route components and charts:
+
+- `app/page.js`
+- `app/about/page.js`
+- `app/admin/library/page.js`
+- `app/admin/login/page.js`
+- `app/anti-rto/page.js`
+- `app/blog/page.js`
+- `app/blog/[slug]/page.js`
+- `app/calculator/page.js`
+- `app/calculator/charts.js`
+- `app/case-studies/page.js`
+- `app/case-studies/[slug]/page.js`
+- `app/contact/page.js`
+- `app/cookies/page.js`
+- `app/faq/page.js`
+- `app/founder/page.js`
+- `app/framework/page.js`
+- `app/industries/page.js`
+- `app/industries/[slug]/page.js`
+- `app/library/page.js`
+- `app/library/[slug]/page.js`
+- `app/philosophy/page.js`
+- `app/privacy/page.js`
+- `app/resources/page.js`
+- `app/results/page.js`
+- `app/scale-engineering/page.js`
+- `app/services/page.js`
+- `app/services/[slug]/page.js`
+- `app/sprint/page.js`
+- `app/terms/page.js`
+
+### Validation and evidence
+
+| Check | Command / method | Result |
+| --- | --- | --- |
+| Local branch | `git switch -c codex/premium-blue-theme` | Created from clean `main` at `687195e` |
+| Selected package manager | `npm exec --package=yarn@1.22.22 -- yarn --version` | Yarn 1.22.22; no app package or lockfile changes |
+| Production build | `npm exec --package=yarn@1.22.22 -- yarn build` | PASS: Next.js compiled, 65/65 static pages, OpenNext worker generated; exit 0 |
+| Build-time checks | Existing Next.js build checks | PASS; no separate configured lint/typecheck/test commands to run |
+| Source preservation | `node .wrangler/theme-qa/verify-source.cjs` | PASS: parsed all 38 modified JSX files and compared with HEAD, allowing colour-only changes; structure, text, non-colour classes, handlers and calculations match |
+| CSS/config preservation | Same source check using PostCSS / Tailwind configuration comparison | PASS: non-colour declarations, dimensions, typography, animation and theme configuration match; backend, data, assets, dependencies, hosting configuration and SEO source files have no diff |
+| Whitespace | `git -c core.safecrlf=false diff --check` | PASS |
+| Local development preview | `npm exec --package=yarn@1.22.22 -- yarn dev` | PASS |
+| Browser layout comparison | Before/after computed dimensions, fonts, margins, padding, gaps, display, borders and radii | PASS: 482 homepage elements match at both 1440×900 and 375×812 |
+| Responsive appearance | Browser at 375×812, 768×1024 and 1440×900 | PASS: homepage has no horizontal overflow; logos load; original responsive classes unchanged |
+| Interactive browser checks | Mobile menu open/close, library search/filter, FAQ, calculator, admin redirect | PASS: search returns 3 matching resources; filter panel opens; FAQ expands; revenue edit updates MER to 3.00x; reset restores original inputs; admin library redirects to sign-in |
+| Contact form | Submit synthetic data on localhost | PASS: local D1 write and visible “Message received.” state |
+| Gated resource form | Submit synthetic data on localhost | PASS: local D1 write, visible “Your access is ready” state, original resource URL returned |
+| Downloadable report | `node .wrangler/theme-qa/verify-report.cjs` | PASS: executed the existing download handler offline; emitted standalone HTML with light colours and unchanged default result ₹-2.90L |
+| Local preview cache | `node_modules/.bin/opennextjs-cloudflare.cmd populateCache local` | PASS: prepared static assets using the same step already present in `yarn preview`; the 99 HTTP checks were repeated successfully afterwards |
+| Built Workers runtime | `node node_modules/wrangler/bin/wrangler.js dev --local --port 8787` | PASS: D1 and assets explicitly reported as local |
+| Built routes/assets/API reads | `node .wrangler/theme-qa/smoke.cjs` | PASS: 99 checks, 0 failures; all 58 sitemap pages, all 15 library detail routes, admin routes, robots, assets, health/tags and expected 401/404 responses |
+| Main text contrast | WCAG luminance calculations | Body: 6.36:1 on white, 5.92:1 on Ice White, 5.36:1 on Cloud Grey; navy on Ice White 16.09:1; white on blue 6.80:1, hover 8.46:1 |
+
+Screenshots, temporary verification scripts, the generated report and runtime check counts are
+under the already-ignored `.wrangler/theme-qa/` folder. They are local QA artifacts, not shipped
+application files. Screenshots: `premium-blue-desktop.jpg`, `premium-blue-mobile.jpg`,
+`premium-blue-tablet.jpg`. Two synthetic leads were written only to the local D1 copy, using
+`theme-qa@example.invalid`. No production writes, real email, bookings or messages were triggered.
+
+### Limits and existing issues
+
+- OpenNext emits its existing Windows compatibility warning; the complete build and local
+  Workers runtime nevertheless passed.
+- Starting Wrangler directly before the existing cache-preparation step emitted read-only-cache
+  messages for static pages. Running `populateCache local` resolved those page warnings. The
+  deliberately nonexistent service slug still logs a read-only-cache write attempt while
+  returning the correct 404. The cache adapter and route configuration were not changed.
+- External booking, product and WhatsApp destinations were preserved, not submitted to or
+  changed. Production Cloudflare deployment was not tested or performed.
+- Authenticated admin editing and exit-intent modal behaviour were checked by source comparison
+  and compilation, not a complete browser flow. Their colour classes are updated.
+- The report's HTML generation was verified offline; browser download transfer was not verified.
+- The library seed still points at `example.com`. Its existing success text claims an emailed
+  copy, but the API contains no mail delivery integration. This pre-existing copy/functionality
+  mismatch was left intact as required by the colour-only scope.
+- `public/og.png` is still absent. Logo and favicon assets load; the missing social-preview image
+  is an existing issue, not introduced by this update.
+- No setup or credential changes are required for the new colours. Historical deployment notes
+  elsewhere in this report describe earlier work, not actions taken during this task.
+
+### Preview locally
+
+From PowerShell in this project folder, with the existing dependencies and local configuration:
+
+```powershell
+cd 'C:\Users\iamsu\Downloads\Rapid Revenue Website'
+npm exec --package=yarn@1.22.22 -- yarn dev
+```
+
+Open **http://localhost:3000**. If Yarn is already on PATH, `yarn dev` is equivalent.
+No deployment command is needed. Test preview servers were stopped after verification.
+
+## Rapid Revenue portfolio page
+
+Local branch: `codex/portfolio-page`. The existing Emergent export uses Next.js App Router, React, Tailwind and Yarn v1. OpenNext builds the Cloudflare Worker. The existing API uses Cloudflare D1, with a separate local database for preview. The portfolio is statically rendered and needs no database, credentials, packages or hosting changes.
+
+The new route brings all eleven sections of the supplied brief into the existing blue theme. It includes a featured anonymous fashion case, two labelled before-and-after charts, a filterable evidence gallery with keyboard controls, and the existing booking and services destinations. The navigation link sits under Results to keep the existing desktop header layout. A second link appears in the Resources column of the footer.
+
+All 31 slides, their notes and embedded images were inspected locally. `reference-private/` contains the deck, extracted media and the slide-to-page map. The gallery displays six labelled placeholders pending permission and redaction. The additional snapshots withhold numerical claims. The featured case uses the requested founder-reported estimates with a verification note beside the charts. The portfolio canonical points to `/portfolio` on the site's configured domain. The route sets `noindex, nofollow` and is omitted from the sitemap for the local review.
+
+### File inventory
+
+| File | Change |
+| --- | --- |
+| `app/portfolio/page.js` | Added the route, page sections and metadata |
+| `components/portfolio/section.js` | Added reusable section headings and cards |
+| `components/portfolio/section-navigation.js` | Added anchor navigation with focus and reduced-motion support |
+| `components/portfolio/outcome-comparison.js` | Added the two outcome charts and qualifications |
+| `components/portfolio/evidence-gallery.js` | Added category filters, placeholder cards and the modal viewer |
+| `components/portfolio/portfolio.module.css` | Added portfolio and viewer styles |
+| `lib/data/portfolio.js` | Added editable portfolio copy and evidence records |
+| `lib/site-config.js` | Added the two Portfolio links |
+| `.gitignore` | Added `/reference-private/` |
+| `PORTFOLIO_APPROVAL_CHECKLIST.md` | Added evidence approval steps and local preview instructions |
+| `FIX_REPORT.md` | Recorded scope, executed checks and pending approvals |
+
+The private reference folder and `.wrangler/portfolio-qa/` are ignored. The latter contains local review screenshots and verification results.
+
+### Executed verification
+
+| Check | Command or method | Result |
+| --- | --- | --- |
+| Production build | `npm exec --package=yarn@1.22.22 -- yarn build` | Passed on the final code. 66/66 static pages generated and the OpenNext Worker built. The Next.js build ran its configured validation. The repository has no separate lint, typecheck or test scripts. |
+| Local Worker | `& .\node_modules\.bin\opennextjs-cloudflare.cmd populateCache local` then `node node_modules/wrangler/bin/wrangler.js dev --local --port 8787` | Passed. Direct `/portfolio` returned HTTP 200 with a cache hit. Bindings were local. |
+| Portfolio and assets | `node .wrangler/portfolio-qa/check.cjs` | 15 successful requests on the final build, including 13 asset requests. Confirmed required sections, exact title, canonical, noindex, sitemap exclusion, six evidence placeholders and chart qualifications. Checked for omitted snapshot figures and private assets in the rendered page and build. |
+| Existing site smoke checks | `node .wrangler/theme-qa/smoke.cjs` | 99 passed before the final portfolio-only focus refinements, covering all 58 sitemap pages, 15 library detail routes, assets, API reads and expected error statuses. |
+| Scope and whitespace | SHA-256 comparison with the working tree before the portfolio changes, `git check-ignore`, and `git diff --check` | Existing tracked files match their pre-portfolio contents except `.gitignore`, `lib/site-config.js` and this report. The PowerPoint is ignored. No source images match public assets and no private deck files appear in the packaged assets. |
+| Responsive layouts | Browser at 360, 390, 430, 768, 1024 and 1440 CSS pixels | No horizontal overflow, clipped content in the measured text elements or failed image loads. Inspected the desktop hero, mobile hero, comparison charts and mobile evidence viewer visually. |
+| Links and anchors | Browser against local Worker | The hero link reached the featured case and focused its section. The mobile Results → Portfolio link resolved and closed the menu. The final services CTA loaded `/services`, and its footer Portfolio link returned to the new page. Confirmed the booking CTA points to the existing Calendly session URL. |
+| Evidence interaction | Browser against local Worker | Filters returned all 6, Shopify 3, Meta 2 and other 1. Viewer opened and advanced between records. Final build passed focus on open, Tab and Shift+Tab wrapping, Escape dismissal, focus restoration and background scroll restoration. |
+
+Screenshots: `.wrangler/portfolio-qa/portfolio-desktop.jpg`, `portfolio-mobile.jpg`, `portfolio-outcomes.jpg` and `portfolio-viewer-mobile.jpg`. Booking verification covered the link destination. Future approved evidence images need a separate readability and redaction check with their actual files.
+
+### Founder review and preview
+
+Follow `PORTFOLIO_APPROVAL_CHECKLIST.md` to verify the matched 60-day reports, approve the public case wording and confirm permission and redaction for each screenshot. Resolve the inconsistent skincare conversion metrics before approving numbers. Publication requires explicit authorisation. This work is local and unpublished.
+
+From the project folder, run `npm exec --package=yarn@1.22.22 -- yarn dev` and open `http://localhost:3000/portfolio`. Stop it with Ctrl+C when finished. The checklist also provides the local Cloudflare preview commands.
+
+### Evidence image approval and local update — 2026-11-20
+
+The site owner approved all six gallery entries for public use in this chat. `PORTFOLIO_APPROVAL_CHECKLIST.md` records that approval and the remaining client permissions, case verification and page publication steps. The local page keeps its noindex setting and remains outside the sitemap.
+
+Replaced the placeholders with six redacted excerpts drawn from seven main-deck screenshots. One gallery entry shows two separate Shopify windows. Cropping excluded the campaign names, IDs and budget settings, client and product details, and the unresolved skincare conversion panels. Prepared eight WebPs including two thumbnail sizes, 63,008 bytes in total, under `public/images/portfolio/`. The full deck and unredacted source files remain in the ignored reference directory.
+
+Updated `lib/data/portfolio.js` with the approved assets and descriptive alt text, `components/portfolio/evidence-gallery.js` with the full-resolution viewer link, and `app/portfolio/page.js` with refreshed evidence and review copy. The approval checklist and this report document those changes. No dependency or hosting changes were needed.
+
+Executed verification on the existing local development server. All eight WebPs returned HTTP 200 with the correct MIME type and matched their local files byte for byte. The private deck URL returned 404. The portfolio returned HTTP 200 with noindex and was absent from the sitemap. Checked the rendered images, image metadata, desktop layout at 1440 px, and Meta filtering and the expanded image at 390 px. Verified focus wrapping, Escape and focus restoration after adding the full-resolution link. `git diff --check` passed. This follow-up used the development build so the open review server could stay running. The prior production build results are recorded above.
+
+### GitHub push — 2026-11-20
+
+With explicit approval to push the code, committed the Premium Blue theme as `7f88f3b` and the portfolio with its approved redacted images as `c5041c4`. Staged file checks excluded the private presentation, original images, local credentials, and review documents. Pushed only `codex/portfolio-page` to the public `IamSujayRajSingh/Rapid-Revenue` repository. Both commits have `[skip ci]`. Verified the remote branch matches the local commit and `main` remains at `687195e`. GitHub reported that the Cloudflare Workers build was skipped and showed zero deployments for the portfolio commit. This report and the approval checklist remain local.
+
+## Founder authority, SEO, AEO and GEO upgrade — 2026-11-30
+
+Local, uncommitted work on `codex/portfolio-page`. Nothing pushed or deployed; no Cloudflare, DNS or account settings changed. Full detail in `docs/seo/` (audit, implementation report, keyword map, entity/schema map, 90-day roadmap, monitoring guide, manual actions, deployment checklist, editorial policy draft).
+
+- **Founder page** `/founder` rebuilt with 11 sections, the owner-supplied photo (AVIF/WebP, 480/720/1120 widths, square headshots, 1200×630 social card; metadata-free), Person + ProfilePage schema, eight FAQs. Only owner-supplied facts; the earlier quote attributed to the founder and the "100+ brands" claim were removed from this page.
+- **Site-wide:** preferred host changed to `https://www.therapidrevenue.in`; apex → www 308 redirect in `next.config.js`; per-page titles, descriptions, canonicals and Open Graph via `lib/seo/metadata.js`; missing `/og.png` created; `@id`-linked JSON-LD (`components/seo/schemas.js`); sitemap with real dates (`lib/seo/routes.js`); `/llms.txt`; FAQ answers now in HTML; blog byline, linked table of contents, author/publisher box, related links; About/home founder introductions; nav About submenu; AEO answers on About, framework and three service pages; Privacy/Terms `\'` typo fixed; unused Inter font preloading turned off (no visual change); env-gated GA4/Cloudflare analytics and CTA click events.
+- **Commands:** `npm exec --package=yarn@1.22.22 -- yarn build:next` (passed, 67 pages); `npm exec --package=yarn@1.22.22 -- yarn build` (OpenNext, passed); `opennextjs-cloudflare populateCache local`; `wrangler dev --local --port 8787`; `node scripts/seo-smoke.cjs http://localhost:8787` (**252 passed, 0 failed**); `node scripts/seo-audit-html.cjs .` (0 duplicate titles/descriptions, one H1 per indexable page, 0 JSON-LD errors); apex `Host` header test returned 308 to www with path and query; browser checks at 1024 px and 375 px.
+- **Live-site findings (read-only GETs):** apex and www both serve 200; `http://www` does not redirect to HTTPS; Anti-RTO CTA (`/are`) 404; Sprint CTA host `lp1.therapidrevenue.in` does not resolve; no analytics installed.
+- **Needs owner action:** see `docs/seo/MANUAL_ACTIONS_REQUIRED.md` (broken CTAs, unverified home/case-study/results claims, pricing and minimum-term conflict with `/faq`, article authorship, social profiles, office location, Cloudflare apex domain + Always Use HTTPS, Search Console/Bing, GA4 decision).

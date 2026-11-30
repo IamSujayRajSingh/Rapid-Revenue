@@ -3,12 +3,13 @@
 import { useState } from 'react'
 import PageHero from '@/components/site/page-hero'
 import { SITE } from '@/lib/site-config'
+import { track } from '@/lib/analytics'
 import { Mail, MapPin, MessageCircle, Calendar, ArrowRight, Check, Phone } from 'lucide-react'
 
 export default function ContactPage() {
   const [state, setState] = useState({ name:'', email:'', phone:'', brand:'', revenue:'', message:'' })
   const [status, setStatus] = useState('idle')
-  async function submit(e) { e.preventDefault(); setStatus('loading'); try { const r = await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...state,source:'contact-page'})}); const d = await r.json(); setStatus(d.ok?'success':'error') } catch { setStatus('error') } }
+  async function submit(e) { e.preventDefault(); setStatus('loading'); try { const r = await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...state,source:'contact-page'})}); const d = await r.json(); setStatus(d.ok?'success':'error'); if (d.ok) track('generate_lead', { form_name: 'contact', revenue_band: state.revenue || 'not_given' }) } catch { setStatus('error') } }
   return (
     <main className="bg-background text-heading min-h-screen">
       <PageHero eyebrow="Contact" title={<>Let's engineer<br /><span className="italic font-light">your next chapter.</span></>} subtitle="Fill the form below or book a strategy call directly. We respond to every qualified inquiry within 24 hours." breadcrumbs={[{label:'Contact'}]} />
@@ -25,7 +26,7 @@ export default function ContactPage() {
           <a href={SITE.calendly} target="_blank" rel="noopener" className="block rounded-2xl border border-border bg-gradient-to-br from-card to-transparent p-6 hover:border-primary/40 transition"><Calendar className="h-5 w-5" /><h3 className="mt-3 font-semibold">Book Strategy Call</h3><p className="mt-1 text-[13px] text-body">30-min free session with our team.</p></a>
           <a href={SITE.whatsapp} target="_blank" rel="noopener" className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><MessageCircle className="h-5 w-5 text-[#25D366]" /><h3 className="mt-3 font-semibold">WhatsApp</h3><p className="mt-1 text-[13px] text-body">Fastest way to reach us.</p></a>
           <a href={SITE.phoneHref} className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><Phone className="h-5 w-5" /><h3 className="mt-3 font-semibold">Phone</h3><p className="mt-1 text-[13px] text-body">{SITE.phone}</p></a>
-          <div className="rounded-2xl border border-border bg-card p-6"><Mail className="h-5 w-5" /><h3 className="mt-3 font-semibold">Email</h3><p className="mt-1 text-[13px] text-body">{SITE.email}</p></div>
+          <a href={`mailto:${SITE.email}`} className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><Mail className="h-5 w-5" /><h3 className="mt-3 font-semibold">Email</h3><p className="mt-1 text-[13px] text-body">{SITE.email}</p></a>
           <div className="rounded-2xl border border-border bg-card p-6"><MapPin className="h-5 w-5" /><h3 className="mt-3 font-semibold">Location</h3><p className="mt-1 text-[13px] text-body">{SITE.location}</p></div>
           <div className="rounded-2xl border border-border bg-card p-4 aspect-video flex items-center justify-center text-[12px] text-body">Map placeholder</div>
         </div>

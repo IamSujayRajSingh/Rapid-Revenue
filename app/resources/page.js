@@ -4,9 +4,9 @@ import CTASection from '@/components/site/cta-section'
 import { BLOGS } from '@/lib/data/blogs'
 import { CASE_STUDIES } from '@/lib/data/case-studies'
 import { ArrowUpRight, BookOpen, Zap, Package, HelpCircle, Calculator } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Resources', description: 'Blog, case studies, events, and premium products for Indian D2C founders — all in one place.' }
-
+export const metadata = pageMetadata({"title":"Resources for D2C Founders","path":"/resources","description":"Guides, workshops, toolkits and a profit calculator for Indian D2C founders who want to grow profitably, all from Rapid Revenue."})
 export default function ResourcesPage() {
   const collections = [{icon:Calculator,t:'Profit Calculator',d:'Advanced ecommerce profit diagnostic with interactive charts.',href:'/calculator'},{icon:Zap,t:'Profit Engineering Sprint™',d:'Live implementation workshop for D2C founders.',href:'/sprint'},{icon:Package,t:'Anti-RTO Engine™',d:'Implementation toolkit for reducing RTO losses.',href:'/anti-rto'},{icon:BookOpen,t:'Blog',d:'Long-form essays on Profit Engineering and D2C growth.',href:'/blog'},{icon:HelpCircle,t:'FAQs',d:'Common questions about our work and framework.',href:'/faq'}]
   return (

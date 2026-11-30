@@ -14,7 +14,7 @@ export default function Footer() {
               <Logo className="h-12" />
             </Link>
             <p className="mt-5 text-[14px] text-body max-w-sm leading-relaxed">
-              {SITE.tagline}. We engineer businesses that advertising can scale profitably.
+              Rapid Revenue is a D2C growth and Profit Engineering™ company. We engineer businesses that advertising can scale profitably.
             </p>
             <a href={SITE.calendly} target="_blank" rel="noopener"
                className="mt-6 group inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-4 py-2 text-[13px] font-medium hover:bg-primary-hover transition-all">
@@ -23,9 +23,9 @@ export default function Footer() {
             </a>
             <div className="mt-8 flex items-center gap-2">
               {[
-                { Icon: Instagram, href: SITE.social.instagram, label: 'Instagram' },
-                { Icon: Linkedin, href: SITE.social.linkedin, label: 'LinkedIn' },
-                { Icon: Twitter, href: SITE.social.x, label: 'X (Twitter)' },
+                { Icon: Instagram, href: SITE.social.instagram, label: 'Rapid Revenue on Instagram' },
+                { Icon: Linkedin, href: SITE.founderSocial.linkedin, label: `${SITE.founder} on LinkedIn` },
+                { Icon: Twitter, href: SITE.founderSocial.x, label: `${SITE.founder} on X (Twitter)` },
               ].map(({ Icon, href, label }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
                    className="h-9 w-9 rounded-full glass flex items-center justify-center hover:bg-secondary transition">
@@ -49,7 +49,7 @@ export default function Footer() {
         </div>
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-[12px] text-body">© {new Date().getFullYear()} Rapid Revenue. Profit Engineering™, Scale Engineering™, and Anti-RTO Engine™ are trademarks of Rapid Revenue.</p>
-          <p className="text-[12px] text-body">Founded by {SITE.founder} · {SITE.location}</p>
+          <p className="text-[12px] text-body">Co-founded by <Link href="/founder" className="hover:text-primary underline-offset-4 hover:underline">{SITE.founder}</Link> · {SITE.location}</p>
         </div>
       </div>
     </footer>

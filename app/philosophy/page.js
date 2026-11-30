@@ -1,8 +1,8 @@
 import PageHero from '@/components/site/page-hero'
 import CTASection from '@/components/site/cta-section'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = { title: 'Our Philosophy', description: 'Revenue can lie. Profit tells the truth. The core beliefs behind Rapid Revenue.' }
-
+export const metadata = pageMetadata({"title":"Our Philosophy: Revenue Can Lie, Profit Tells the Truth","path":"/philosophy","description":"The six beliefs behind how Rapid Revenue grows D2C brands: profit over vanity revenue, systems over tactics, retention and cash-flow discipline."})
 const BELIEFS = [
   { t: 'Revenue can lie. Profit tells the truth.', d: 'We measure everything against contribution margin, MER and cash flow — not vanity revenue or platform ROAS.' },
   { t: 'Advertising doesn\'t fix businesses. It amplifies them.', d: 'If the business has leaks, more traffic just makes you lose money faster. We engineer the business first.' },
