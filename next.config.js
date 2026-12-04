@@ -4,6 +4,19 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      // Preferred host is www (see SITE.url). Requests that reach this Worker on the bare domain
+      // are sent permanently to the same path and query on www. Takes effect only once the apex
+      // domain routes to this Worker (see docs/seo/MANUAL_ACTIONS_REQUIRED.md).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'therapidrevenue.in' }],
+        destination: 'https://www.therapidrevenue.in/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
