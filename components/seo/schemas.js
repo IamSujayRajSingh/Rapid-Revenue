@@ -169,7 +169,7 @@ export function faqSchema(items) {
  * BlogPosting. `author` is the Organization unless the article's data sets
  * author: 'sujay-raj-singh' (only after the founder confirms he wrote or reviewed it).
  */
-export function articleSchema({ headline, description, slug, category, datePublished, dateModified, author }) {
+export function articleSchema({ headline, description, slug, category, datePublished, dateModified, author, wordCount, keywords }) {
   const url = absoluteUrl(`/blog/${slug}`)
   const byFounder = author === FOUNDER.slug
   return {
@@ -188,6 +188,8 @@ export function articleSchema({ headline, description, slug, category, datePubli
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
     articleSection: category,
+    ...(wordCount ? { wordCount } : {}),
+    ...(keywords?.length ? { keywords: keywords.filter(Boolean).join(', ') } : {}),
   }
 }
 

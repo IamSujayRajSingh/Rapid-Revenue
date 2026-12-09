@@ -8,12 +8,14 @@ import { SITE } from '@/lib/site-config'
 // Otherwise Rapid Revenue is shown as the author/publisher.
 const isFounder = author => author === FOUNDER.slug
 
-export default function ArticleByline({ author, dateLabel, dateTime, updatedLabel }) {
+export default function ArticleByline({ author, dateLabel, dateTime, updatedLabel, updatedDateTime, readingTime, reviewedBy }) {
   return (
     <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-body">
       <span>By {isFounder(author) ? <Link href={FOUNDER.path} rel="author" className="text-heading font-medium hover:text-primary">{FOUNDER.name}</Link> : <Link href="/about" className="text-heading font-medium hover:text-primary">{SITE.name}</Link>}</span>
+      {reviewedBy === FOUNDER.slug && <><span aria-hidden="true">·</span><span>Reviewed by <Link href={FOUNDER.path} className="text-heading font-medium hover:text-primary">{FOUNDER.name}</Link></span></>}
       {dateLabel && <><span aria-hidden="true">·</span><span>Published <time dateTime={dateTime}>{dateLabel}</time></span></>}
-      {updatedLabel && <><span aria-hidden="true">·</span><span>Updated {updatedLabel}</span></>}
+      {updatedLabel && <><span aria-hidden="true">·</span><span>Updated <time dateTime={updatedDateTime}>{updatedLabel}</time></span></>}
+      {readingTime && <><span aria-hidden="true">·</span><span>{readingTime}</span></>}
     </div>
   )
 }
