@@ -27,8 +27,16 @@ export default function ContactPage() {
           <a href={SITE.whatsapp} target="_blank" rel="noopener" className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><MessageCircle className="h-5 w-5 text-[#25D366]" /><h3 className="mt-3 font-semibold">WhatsApp</h3><p className="mt-1 text-[13px] text-body">Fastest way to reach us.</p></a>
           <a href={SITE.phoneHref} className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><Phone className="h-5 w-5" /><h3 className="mt-3 font-semibold">Phone</h3><p className="mt-1 text-[13px] text-body">{SITE.phone}</p></a>
           <a href={`mailto:${SITE.email}`} className="block rounded-2xl border border-border bg-card p-6 hover:border-primary/40"><Mail className="h-5 w-5" /><h3 className="mt-3 font-semibold">Email</h3><p className="mt-1 text-[13px] text-body">{SITE.email}</p></a>
-          <div className="rounded-2xl border border-border bg-card p-6"><MapPin className="h-5 w-5" /><h3 className="mt-3 font-semibold">Location</h3><p className="mt-1 text-[13px] text-body">{SITE.location}</p></div>
-          <div className="rounded-2xl border border-border bg-card p-4 aspect-video flex items-center justify-center text-[12px] text-body">Map placeholder</div>
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <MapPin className="h-5 w-5" />
+            <h3 className="mt-3 font-semibold">Office address</h3>
+            <address className="mt-1 text-[13px] text-body not-italic">
+              {SITE.name}<br />{SITE.addressLine}
+            </address>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.addressLine)}`} target="_blank" rel="noopener" className="mt-3 inline-block text-[13px] text-primary hover:underline">
+              View on Google Maps
+            </a>
+          </div>
         </div>
       </div></section>
     </main>

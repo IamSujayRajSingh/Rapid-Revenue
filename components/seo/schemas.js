@@ -29,8 +29,7 @@ export const orgSchema = {
   slogan: 'Scale Smarter. Grow Profitably.',
   email: SITE.email,
   telephone: SITE.phone,
-  // Locality as shown on the contact page; street address intentionally omitted until verified.
-  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', ...SITE.address },
   areaServed: { '@type': 'Country', name: 'India' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, areaServed: 'IN', url: absoluteUrl('/contact') },
   founder: personRef,

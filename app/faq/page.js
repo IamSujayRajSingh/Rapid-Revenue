@@ -2,6 +2,7 @@ import PageHero from '@/components/site/page-hero'
 import FAQ from '@/components/site/faq'
 import CTASection from '@/components/site/cta-section'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { SITE } from '@/lib/site-config'
 
 export const metadata = pageMetadata({"title":"FAQs About Rapid Revenue and Profit Engineering","path":"/faq","description":"Answers to common questions about Rapid Revenue, the Profit Engineering™ framework, the brands we work with, engagements and results."})
 const FAQS = [
@@ -12,7 +13,7 @@ const FAQS = [
   {q:'Do you guarantee results?',a:'No. We guarantee execution, frameworks and discipline. Business outcomes depend on product-market fit, ops, capital and market conditions.'},
   {q:'Do you work with pre-launch brands?',a:'Occasionally, if the founder has a strong hypothesis. Most of our work is with brands in the ₹1L–₹5Cr/month band.'},
   {q:'What\'s the investment range?',a:'Varies by scope. Book a strategy call for a scoped proposal.'},
-  {q:'Where are you based?',a:'Bengaluru, India — with a fully remote team across India.'},
+  {q:'Where are you based?',a:`Our office is at ${SITE.addressLine}.`},
 ]
 
 export default function FAQPage() {

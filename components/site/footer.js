@@ -16,6 +16,11 @@ export default function Footer() {
             <p className="mt-5 text-[14px] text-body max-w-sm leading-relaxed">
               Rapid Revenue is a D2C growth and Profit Engineering™ company. We engineer businesses that advertising can scale profitably.
             </p>
+            <address className="mt-4 text-[13px] text-body max-w-sm leading-relaxed not-italic">
+              {SITE.name}<br />
+              {SITE.addressLine}<br />
+              <a href={SITE.phoneHref} className="hover:text-primary transition">{SITE.phone}</a>
+            </address>
             <a href={SITE.calendly} target="_blank" rel="noopener"
                className="mt-6 group inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-4 py-2 text-[13px] font-medium hover:bg-primary-hover transition-all">
               Book Strategy Call
@@ -49,7 +54,7 @@ export default function Footer() {
         </div>
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-[12px] text-body">© {new Date().getFullYear()} Rapid Revenue. Profit Engineering™, Scale Engineering™, and Anti-RTO Engine™ are trademarks of Rapid Revenue.</p>
-          <p className="text-[12px] text-body">Co-founded by <Link href="/founder" className="hover:text-primary underline-offset-4 hover:underline">{SITE.founder}</Link> · {SITE.location}</p>
+          <p className="text-[12px] text-body">Co-founded by <Link href="/founder" className="hover:text-primary underline-offset-4 hover:underline">{SITE.founder}</Link></p>
         </div>
       </div>
     </footer>

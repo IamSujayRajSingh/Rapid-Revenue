@@ -17,6 +17,8 @@ export function GET() {
     '',
     'Key facts:',
     `- Website: ${SITE.url}/`,
+    `- Office address: ${SITE.addressLine}`,
+    `- Phone: ${SITE.phone}`,
     `- Co-founder: ${FOUNDER.name}, ${FOUNDER.jobTitle} (${absoluteUrl(FOUNDER.path)})`,
     '- Methodology: Profit Engineering™, five pillars: Psychology Engineering™, Messaging Engineering™, Conversion Engineering™, Profit Engineering™, Scale Engineering™',
     '- Market: India. Typical clients: D2C brands with roughly ₹3 lakh to ₹50 lakh monthly revenue in fashion, apparel, skincare, beauty, supplements, healthcare and other ecommerce categories',
