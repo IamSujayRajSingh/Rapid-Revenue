@@ -12,7 +12,7 @@ Updated 2026-12-09. One primary keyword = one URL. Clusters are grouped by the f
                    (Scale Eng.)    (Profit Eng.)       (Conversion Eng.)
 ```
 
-Status key: **LIVE** = existing URL (rewritten here if marked), **DRAFT** = written in this branch, `noindex` until approved, **ROADMAP** = planned.
+Status key: **LIVE** = existing URL (rewritten here if marked), **NEW** = written in this branch and published on 2026-12-09 at the owner’s request (not yet fact-checked by the founder), **ROADMAP** = planned.
 
 ## C1 — RTO & COD (pillar: `/blog/reduce-rto-ecommerce-india`)
 
@@ -21,11 +21,11 @@ Framework pillar: Profit Engineering™ (with Conversion Engineering™ for chec
 | Page | Role | Primary keyword | Status |
 | --- | --- | --- | --- |
 | `/blog/reduce-rto-ecommerce-india` | **Pillar** | how to reduce RTO in ecommerce | LIVE, rewritten |
-| `/blog/cod-order-verification` | Primary spoke | COD verification | DRAFT |
-| `/blog/rto-meaning-ecommerce` | Spoke (definitions, rates, cost) | RTO meaning in ecommerce / average RTO rate | DRAFT |
-| `/blog/cod-vs-prepaid-economics` | Spoke | COD vs prepaid / reduce RTO by prepaid discount | DRAFT |
-| `/blog/ndr-management-ecommerce` | Spoke | NDR management | DRAFT |
-| `/blog/courier-allocation-rto` | Spoke | courier allocation | DRAFT |
+| `/blog/cod-order-verification` | Primary spoke | COD verification | NEW |
+| `/blog/rto-meaning-ecommerce` | Spoke (definitions, rates, cost) | RTO meaning in ecommerce / average RTO rate | NEW |
+| `/blog/cod-vs-prepaid-economics` | Spoke | COD vs prepaid / reduce RTO by prepaid discount | NEW |
+| `/blog/ndr-management-ecommerce` | Spoke | NDR management | NEW |
+| `/blog/courier-allocation-rto` | Spoke | courier allocation | NEW |
 | `/anti-rto` | Product page (CTA broken — fix first) | Anti-RTO Engine | LIVE |
 | Pin-code serviceability and address quality | Spoke | address verification ecommerce | ROADMAP |
 | WhatsApp order-confirmation scripts (template) | Resource | cod confirmation message template | ROADMAP |
@@ -37,12 +37,12 @@ Framework pillars: Messaging + Scale Engineering™. Offer: **Single Problem Fix
 
 | Page | Role | Primary keyword | Status |
 | --- | --- | --- | --- |
-| `/blog/meta-ads-roas-dropping` | **Pillar** | Meta ads ROAS dropping | DRAFT |
+| `/blog/meta-ads-roas-dropping` | **Pillar** | Meta ads ROAS dropping | NEW |
 | `/blog/scale-meta-ads-profitably` | Primary spoke | how to scale Meta ads | LIVE, rewritten |
-| `/blog/meta-ads-for-clothing-brands` | Primary spoke (category) | Meta ads for clothing brands | DRAFT |
+| `/blog/meta-ads-for-clothing-brands` | Primary spoke (category) | Meta ads for clothing brands | NEW |
 | `/blog/mer-vs-roas` | Spoke | MER vs ROAS / blended ROAS | LIVE, rewritten |
-| `/blog/meta-ads-creative-testing` | Spoke | Meta ads creative testing / creative fatigue | DRAFT |
-| `/blog/meta-ads-account-structure-small-budget` | Spoke | Meta ads account structure | DRAFT |
+| `/blog/meta-ads-creative-testing` | Spoke | Meta ads creative testing / creative fatigue | NEW |
+| `/blog/meta-ads-account-structure-small-budget` | Spoke | Meta ads account structure | NEW |
 | `/services/meta-ads-management` | Commercial | Meta ads agency for ecommerce | LIVE |
 | Meta ads for skincare brands | Spoke (category) | meta ads skincare | ROADMAP |
 | Attribution settings and Meta vs Shopify numbers | Spoke | meta ads vs shopify sales mismatch | ROADMAP |
@@ -56,9 +56,9 @@ Framework pillar: Profit Engineering™. Offer: **12-Week Founder Consultation P
 | Page | Role | Primary keyword | Status |
 | --- | --- | --- | --- |
 | `/blog/contribution-margin-guide-ecommerce` | **Pillar** | D2C unit economics (CM1/CM2/CM3) | LIVE, rewritten |
-| `/blog/break-even-roas` | Primary spoke | break-even ROAS | DRAFT |
-| `/blog/reduce-customer-acquisition-cost-d2c` | Spoke | how to reduce CAC (D2C) | DRAFT |
-| `/blog/d2c-metrics-dashboard` | Spoke | D2C weekly metrics dashboard | DRAFT |
+| `/blog/break-even-roas` | Primary spoke | break-even ROAS | NEW |
+| `/blog/reduce-customer-acquisition-cost-d2c` | Spoke | how to reduce CAC (D2C) | NEW |
+| `/blog/d2c-metrics-dashboard` | Spoke | D2C weekly metrics dashboard | NEW |
 | `/blog/why-d2c-brands-dont-have-traffic-problem` | Spoke | D2C profitability | LIVE (claims fixed) |
 | `/blog/profitable-scaling-ecommerce` | Spoke | profitable scaling | LIVE (merge candidate) |
 | `/blog/ecommerce-scaling-checklist` | Spoke | how to scale D2C brands | LIVE |
@@ -74,7 +74,7 @@ Framework pillars: Psychology + Conversion Engineering™. Offer: **Single Probl
 | Page | Role | Primary keyword | Status |
 | --- | --- | --- | --- |
 | `/blog/shopify-conversion-optimization` | **Pillar** | Shopify conversion rate optimization | LIVE, rewritten |
-| `/blog/shopify-checkout-optimization-india` | Spoke | Shopify checkout optimization India | DRAFT |
+| `/blog/shopify-checkout-optimization-india` | Spoke | Shopify checkout optimization India | NEW |
 | `/blog/increase-aov-ecommerce` | Spoke | increase AOV ecommerce | LIVE |
 | Product page checklist for Indian shoppers | Spoke | product page optimization | ROADMAP |
 | Trust signals for an unknown Indian brand | Spoke | build trust ecommerce india | ROADMAP |

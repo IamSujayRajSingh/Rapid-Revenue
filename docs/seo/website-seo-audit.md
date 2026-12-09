@@ -103,7 +103,7 @@ See `FIX_REPORT.md` (2026-12-09 section) for files and commands. In short: blog 
 2. Filter queries containing `rto`, `roas`, `cod`, `margin`, `shopify`, `meta`, `d2c`; list rows with impressions ≥ 50 and position 8–30 ("striking distance").
 3. Rows with position ≤ 10 and CTR < 2%: rewrite titles/descriptions first.
 4. Pages → Indexing: confirm all 58 sitemap URLs are indexed; inspect any "Crawled – currently not indexed".
-5. Record baselines in `seo-reporting-template.md` before publishing the new drafts.
+5. Record baselines in `seo-reporting-template.md` as soon as Search Console is verified (the 13 new articles were published on 2026-12-09).
 
 ## 7. Owner decisions required
 
@@ -111,5 +111,5 @@ See `FIX_REPORT.md` (2026-12-09 section) for files and commands. In short: blog 
 2. `/faq` engagement length (6 months vs 3-month minimum) and audience band (A6).
 3. Anti-RTO and Sprint destinations (B1, B2).
 4. Featured case: client permission, whether the client may be named, and matched reports (A7).
-5. Review and approve each draft article (see `content-inventory.csv`); confirm whether Sujay Raj Singh wrote or reviewed any of them before he is shown as author or reviewer.
+5. Fact-check each of the 13 new articles, published on 2026-12-09 at the owner’s request without a review (see `content-inventory.csv`); confirm whether Sujay Raj Singh wrote or reviewed any of them before he is shown as author or reviewer.
 6. Offer names: the brief says "Performance Marketing and Growth Retainer" and "12-week D2C Growth Consultation Program"; the site says "Done-for-You Growth Partnership" and "12-Week Founder Consultation Program". The site names were kept.

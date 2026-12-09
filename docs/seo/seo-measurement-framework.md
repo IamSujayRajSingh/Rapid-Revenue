@@ -54,10 +54,10 @@ Record weekly from Search Console (Performance → Query contains → Page). "�
 | # | Keyword | Target URL | Status | Wk 0 pos | Wk 4 pos | Wk 8 pos | Wk 13 pos | Impr. (last 28 d) | Clicks (last 28 d) |
 | - | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | reduce RTO | /blog/reduce-rto-ecommerce-india | Published | — | | | | | |
-| 2 | Meta ads ROAS dropping | /blog/meta-ads-roas-dropping | Draft | — | | | | | |
-| 3 | COD verification | /blog/cod-order-verification | Draft | — | | | | | |
-| 4 | Meta ads for clothing brands | /blog/meta-ads-for-clothing-brands | Draft | — | | | | | |
-| 5 | break-even ROAS | /blog/break-even-roas | Draft | — | | | | | |
+| 2 | Meta ads ROAS dropping | /blog/meta-ads-roas-dropping | Published | — | | | | | |
+| 3 | COD verification | /blog/cod-order-verification | Published | — | | | | | |
+| 4 | Meta ads for clothing brands | /blog/meta-ads-for-clothing-brands | Published | — | | | | | |
+| 5 | break-even ROAS | /blog/break-even-roas | Published | — | | | | | |
 | 6 | D2C unit economics | /blog/contribution-margin-guide-ecommerce | Published | — | | | | | |
 | 7 | D2C growth consultant | /services/ecommerce-growth-consulting | Published | — | | | | | |
 | 8 | how to scale Meta ads | /blog/scale-meta-ads-profitably | Published | — | | | | | |

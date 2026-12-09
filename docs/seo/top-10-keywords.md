@@ -21,10 +21,10 @@
 | Rank | Primary keyword | Target URL | Type | Score |
 | --- | --- | --- | --- | --- |
 | 1 | how to reduce RTO in ecommerce | `/blog/reduce-rto-ecommerce-india` | Pillar guide (rewritten) | **86** |
-| 2 | Meta ads ROAS dropping | `/blog/meta-ads-roas-dropping` | Pillar guide (new, draft) | **85** |
-| 3 | COD verification | `/blog/cod-order-verification` | How-to guide (new, draft) | **82** |
-| 4 | Meta ads for clothing brands | `/blog/meta-ads-for-clothing-brands` | Category playbook (new, draft) | **82** |
-| 5 | break-even ROAS | `/blog/break-even-roas` | Guide + worked calculator table (new, draft) | **81** |
+| 2 | Meta ads ROAS dropping | `/blog/meta-ads-roas-dropping` | Pillar guide (new, published 2026-12-09) | **85** |
+| 3 | COD verification | `/blog/cod-order-verification` | How-to guide (new, published 2026-12-09) | **82** |
+| 4 | Meta ads for clothing brands | `/blog/meta-ads-for-clothing-brands` | Category playbook (new, published 2026-12-09) | **82** |
+| 5 | break-even ROAS | `/blog/break-even-roas` | Guide + worked calculator table (new, published 2026-12-09) | **81** |
 | 6 | D2C unit economics | `/blog/contribution-margin-guide-ecommerce` | Pillar guide (rewritten) | **81** |
 | 7 | D2C growth consultant | `/services/ecommerce-growth-consulting` | Service landing page (rewritten) | **80** |
 | 8 | how to scale Meta ads | `/blog/scale-meta-ads-profitably` | Guide (rewritten) | **78** |

@@ -10,15 +10,15 @@ This plan replaces the 24-article list in `CONTENT_ROADMAP_90_DAYS.md` (kept for
 | --- | --- | --- |
 | Fix the Anti-RTO CTA (`/are` 404) and Sprint CTA (`lp1` NXDOMAIN) or remove those buttons | Owner | RTO content will send traffic to these pages |
 | Decide on the six unverified `/case-studies/*` and home statistics (audit A1, A2) | Owner | Biggest trust risk on the domain |
-| Review and approve drafts (founder or named reviewer); set `status: 'published'` and `published` date per article | Owner + Claude | Drafts are `noindex` until then |
+| Founder fact-check of the 13 new articles (published 2026-12-09 at the owner’s request without a review); correct anything wrong and only then set `reviewedBy` | Owner | They go live, indexable, when PR 3 is merged |
 | Turn on Cloudflare **Always Use HTTPS** | Owner | `http://www` returns 200 |
 | Verify Search Console (Domain property) and add GA4 Measurement ID as a Cloudflare build variable | Owner | Without these nothing is measurable |
 | Record baselines in `seo-reporting-template.md` | Claude/owner | Needed for every later comparison |
 
 ## Month 1 (Days 0–30): publish the core and get indexed
 
-- **Week 1:** deploy (with approval). Submit `sitemap.xml` in Search Console; request indexing for the 5 rewritten pillars, 2 service pages and every approved draft (URL Inspection → Request indexing). Check `site:www.therapidrevenue.in/blog` after 7 days.
-- **Week 1–2:** publish approved drafts in this order: break-even ROAS → Meta ROAS dropping → COD verification → Meta ads for clothing brands → RTO meaning → COD vs prepaid → CAC → creative testing → account structure → dashboard → NDR → courier allocation → Shopify checkout. Two to four per week is fine; quality review is the gate, not the calendar.
+- **Week 1:** deploy (with approval). Submit `sitemap.xml` in Search Console; request indexing for the 5 rewritten pillars, 2 service pages and the 13 new articles (URL Inspection → Request indexing). Check `site:www.therapidrevenue.in/blog` after 7 days.
+- **Week 1–2:** fact-check the 13 new articles in this order (highest-value first): break-even ROAS → Meta ROAS dropping → COD verification → Meta ads for clothing brands → RTO meaning → COD vs prepaid → CAC → creative testing → account structure → dashboard → NDR → courier allocation → Shopify checkout. They were all published on 2026-12-09 at the owner’s request.
 - **Week 2:** founder adds first-hand notes where he genuinely has them (an "In practice" paragraph per pillar) and, only then, is set as author or reviewer.
 - **Week 3:** fix Anti-RTO page content claims ("30–50% in 90 days" FAQ) and link it back from the RTO pillar once its CTA works.
 - **Week 4:** first monthly report. Expect impressions to appear before clicks; judge indexing coverage, not traffic.
