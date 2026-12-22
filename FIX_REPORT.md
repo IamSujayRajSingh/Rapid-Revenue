@@ -586,3 +586,29 @@ Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs -
 - Checks: `yarn build` passed with a dummy ID. `seo-smoke.cjs` against the local Worker passed all 304 checks. Headless Edge at phone and desktop sizes, with Facebook requests blocked, confirmed: nothing loads before a choice or after Decline; Accept queues `PageView`; a simulated Calendly booking queues `Schedule`; a message from another origin is ignored; `/about` never loads the Pixel. Delivery to Meta and a real booking are untested.
 - **Conversion event:** `Schedule` (`content_name: Free strategy call`), sent once Calendly confirms the booking. No click- or URL-based event rule was created in Meta, because it would count visitors who did not book.
 - **Recheck with the real ID:** `yarn build` passed. With `www.therapidrevenue.in` mapped to the local Worker and Facebook blocked, consent, `PageView` and `Schedule` behaved as above. On localhost the consent bar does not appear. `seo-smoke.cjs` passed 304 of 304, and the link and HTML audits are clean. Nothing was created or changed in Meta.
+
+### Calendar loading on `/growth-call` (2026-12-23)
+
+- The page and Anti-RTO link fix went live in `8ec2861`. The calendar now starts loading once the page has loaded (it was lazy-loaded on scroll), with preconnects to Calendly, a "Loading available times…" message, and a new-tab link after 10 seconds. **Local only, not published.**
+- Three paired phone-size runs, local build against the live version: ready in 8.8 to 9.2 s against 10.5 to 11.0 s. The local page itself responds faster, so the live gain may be smaller; most of the wait is Calendly's own loading.
+- With Calendly unreachable, both messages appeared. `yarn build`, `seo-smoke.cjs` (304 of 304), link and HTML audits passed.
+
+### Tawk.to live chat (2026-12-23)
+
+- Added the owner's Tawk.to snippet through `components/site/live-chat.js` in `app/layout.js`, so it loads on every public page. Left out of `/admin`. **Local only, not published.**
+- Bubble position is set in code: bottom left on the main site, right side on `/growth-call`, to keep clear of the booking and WhatsApp buttons. At 375 px on `/growth-call` its frame overlaps the corner of the main button's box by about 15 by 13 px on first load.
+- Checked in the built-in browser at desktop and phone sizes: widget connects and reports "online". Headless Edge gets a 403 from Tawk.to, so automated headless checks cannot exercise the chat. No chat message was sent.
+- `yarn build`, `seo-smoke.cjs` (304 of 304), link and HTML audits passed.
+- Open: the chat loads before any cookie choice, and the Cookies Policy does not mention live chat.
+
+### Fee removed from `/growth-call` (2026-12-23)
+
+- At the owner's request, removed the monthly fee amount from the plan box and the ad-budget FAQ. The page still says the ad budget is separate. **Local only; the live page shows the old amount until this is published.**
+
+### Meta Conversions API for bookings (2026-12-23)
+
+- New `app/api/booking-event/route.js` and `lib/meta-capi.js`: a completed `/growth-call` booking is also sent to dataset `1565572978966787` from the server (Graph API v27.0), with the same event ID as the Pixel's `Schedule` so Meta counts it once.
+- Sent only after the visitor accepts cookies. Sends IP address, browser user agent, Meta's cookie IDs and the ad click ID; no name, email or phone number.
+- Needs the Worker secret `META_CAPI_TOKEN` (owner to create). Without it the endpoint replies `not_configured` and only the Pixel reports. `META_TEST_EVENT_CODE` is optional and temporary.
+- The endpoint checks the request origin, which is not authentication: a forged request could still add a false booking event.
+- Tests with Facebook blocked or stubbed: matching IDs, no call without consent, bad input rejected, Meta errors handled, token never logged. `yarn build`, `seo-smoke.cjs` (304 of 304), link and HTML audits passed. **Not tested against Meta. Local only, not published.**

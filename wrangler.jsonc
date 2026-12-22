@@ -22,6 +22,6 @@
 	"observability": {
 		"enabled": true
 	}
-	// The only secret: ADMIN_PASSWORD. Set it in the dashboard (Worker -> Settings ->
-	// Variables and Secrets) or with:  npx wrangler secret put ADMIN_PASSWORD
+	// Secrets: ADMIN_PASSWORD and META_CAPI_TOKEN (Meta Conversions API; optional). Set them in the
+	// dashboard (Worker -> Settings -> Variables and Secrets) or with:  npx wrangler secret put <NAME>
 }

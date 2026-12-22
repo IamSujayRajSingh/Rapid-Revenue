@@ -4,6 +4,7 @@ import Nav from '@/components/site/nav'
 import Footer from '@/components/site/footer'
 import StickyCTA from '@/components/site/sticky-cta'
 import SiteChrome from '@/components/site/site-chrome'
+import LiveChat from '@/components/site/live-chat'
 import Analytics from '@/components/site/analytics'
 import { SITE } from '@/lib/site-config'
 import { orgSchema, websiteSchema, JsonLd } from '@/components/seo/schemas'
@@ -84,6 +85,7 @@ export default function RootLayout({ children }) {
           <StickyCTA />
         </SiteChrome>
         <Analytics />
+        <LiveChat />
       </body>
     </html>
   )

@@ -97,8 +97,10 @@
 .bookIntro { display: grid; gap: 28px; margin-bottom: 32px; }
 .bookIntro h2 + p { margin-top: 12px; font-size: 1.13rem; font-weight: 500; }
 .bookIntro h3 { margin-bottom: 12px; }
-.calendar { height: 1000px; background: var(--paper); border-radius: 20px; overflow: hidden; }
+.calendar { position: relative; height: 620px; background: var(--paper); border-radius: 20px; overflow: hidden; }
 .calendar iframe { display: block; width: 100%; height: 100%; border: 0; }
+.calendarLoading { position: absolute; inset: 0 0 auto; padding: 72px 24px; text-align: center; font-weight: 600; pointer-events: none; }
+.calendarLoading a { pointer-events: auto; text-decoration: underline; text-underline-offset: 3px; }
 .calendarFallback { margin-top: 14px; font-size: .95rem; text-align: center; }
 .calendarFallback a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 

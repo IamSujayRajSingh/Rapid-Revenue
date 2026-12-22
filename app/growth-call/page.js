@@ -83,7 +83,7 @@ const FAQS = [
   { q: 'What should I bring?', a: 'Rough numbers for the last three months: revenue, ad spend and average sale value. If you’ve run ads before, keep your ad account open so we can look at it together.' },
   { q: 'I’ve already been let down by an agency. Why would this be different?', a: 'Ask us the question you wish you’d asked them: how will I know this is working? We agree on the number that matters to your business, such as cost per customer, and report against it.' },
   { q: 'How fast will I see results?', a: 'The first 30 days are for auditing, building, launching and learning from real data. How quickly sales follow depends on your offer, price, budget and how fast you follow up on leads. We won’t promise you a number before seeing yours.' },
-  { q: 'Does the monthly fee include the ad budget?', a: 'No. Management is ₹20,000 to ₹30,000 a month. Your ad budget is separate. We can talk about a sensible starting budget on the call.' },
+  { q: 'Does the monthly fee include the ad budget?', a: 'No. Our management fee and your ad budget are separate. We’ll go through both on the call, including a sensible starting budget.' },
   { q: 'I’ve never run ads before. Can I still book?', a: 'Yes, if you already have paying customers and room for more. We’ll talk through whether ads are the right next step.' },
 ]
 
@@ -98,6 +98,8 @@ function CtaButton({ location, className = '' }) {
 export default function GrowthCallPage() {
   return (
     <main className={`${poppins.className} ${s.page}`}>
+      <link rel="preconnect" href="https://calendly.com" />
+      <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="anonymous" />
       <header className={s.bar}>
         <div className={s.wrap}>
           <Logo className={`h-10 ${s.logo}`} />
@@ -174,8 +176,8 @@ export default function GrowthCallPage() {
           </div>
           <div className={s.price}>
             <p>Monthly management</p>
-            <p className={s.amount}>₹20,000 to ₹30,000</p>
-            <p>Your ad budget is separate. We’ll tell you which plan fits on the call.</p>
+            <p className={s.amount}>A plan that fits your business</p>
+            <p>We’ll go through the options with you on the call. Your ad budget is separate.</p>
             <CtaButton location="growth-call-price" />
           </div>
         </div>
