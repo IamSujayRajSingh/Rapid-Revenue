@@ -293,11 +293,10 @@ export default function FounderPage() {
               <article key={e.name} className={`relative flex flex-col rounded-3xl border p-8 ${e.featured ? 'border-primary/40 bg-gradient-to-br from-card to-secondary glow-white' : 'border-border bg-card'}`}>
                 {e.featured && <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-[11px] font-medium text-primary-foreground">Most comprehensive</span>}
                 <h3 className="text-[22px] font-semibold tracking-tight">{e.name}</h3>
-                <p className="mt-4 text-[30px] font-semibold tracking-tight text-heading">{e.price}</p>
-                <p className="text-[13px] text-body">{e.cadence}</p>
+                <p className="mt-2 text-[13px] text-body first-letter:uppercase">{e.cadence}</p>
                 <p className="mt-5 text-[15px] text-body leading-relaxed">{e.summary}</p>
                 <ul className="mt-6 space-y-2.5 text-[14px] text-heading">
-                  {e.points.map(p => <li key={p} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{p}</li>)}
+                  {e.points.filter(p => !/₹|% of managed/.test(p)).map(p => <li key={p} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{p}</li>)}
                 </ul>
                 <a href={SITE.calendly} target="_blank" rel="noopener" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[14px] font-medium transition ${e.featured ? 'bg-primary text-primary-foreground hover:bg-primary-hover' : 'glass hover:bg-secondary'}`}>
                   Book a Strategy Call<ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -305,7 +304,7 @@ export default function FounderPage() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-[13px] text-body">Prices in Indian rupees. Scope, deliverables and final terms are confirmed in writing before an engagement starts. See all <Link href="/services" className="text-primary underline underline-offset-4">services</Link>.</p>
+          <p className="mt-6 text-[13px] text-body">Scope, pricing and final terms are confirmed in writing before an engagement starts. See all <Link href="/services" className="text-primary underline underline-offset-4">services</Link>.</p>
         </div>
       </section>
 

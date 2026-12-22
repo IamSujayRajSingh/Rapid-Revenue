@@ -612,3 +612,20 @@ Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs -
 - Needs the Worker secret `META_CAPI_TOKEN` (owner to create). Without it the endpoint replies `not_configured` and only the Pixel reports. `META_TEST_EVENT_CODE` is optional and temporary.
 - The endpoint checks the request origin, which is not authentication: a forged request could still add a false booking event.
 - Tests with Facebook blocked or stubbed: matching IDs, no call without consent, bad input rejected, Meta errors handled, token never logged. `yarn build`, `seo-smoke.cjs` (304 of 304), link and HTML audits passed. **Not tested against Meta. Local only, not published.**
+
+### Published 2026-12-23 (`110d5bc`)
+
+- Conversions API code, Tawk.to chat, earlier calendar loading and the fee removal are live. Live smoke check 304 of 304.
+- Token and delivery confirmed by the owner's test booking: browser and server both reached Meta, counted as one `Schedule`.
+- Live calendar timings, phone size: 7.9, 8.0 and 9.0 s alone, 11.3 s while other checks ran, and one run that did not load in about 26 s (new-tab message shown; cause unknown).
+- Cloudflare starts two builds for each push; one succeeds and one fails (seen since 2026-11-30). The failing build's log is only in the Cloudflare dashboard.
+
+## Meta campaign published 2026-12-23
+
+- Ad account `1939936219935368`: campaign `120255584251950769` (Leads), one ad set `120255584252900769` (INR 1,000/day at ad set level, optimised for `Schedule` on dataset `1565572978966787`, India, Advantage+ audience and placements), 10 ads linking to `/growth-call` with a different `utm_content` for each ad.
+- Read back from Meta: 12 draft objects, all validated, no errors. Published with the owner's approval; read back live as active, with the ads in Meta review.
+- Dataset check: the owner's test booking is counted as one `Schedule` event.
+
+## Founder page pricing removed 2026-12-23
+
+- `app/founder/page.js`: engagement cards no longer show the price or the price-based bullet points; the footnote now says pricing is confirmed in writing. `ENGAGEMENTS` data is unchanged because service pages, blog offers and `llms.txt` still use it.
