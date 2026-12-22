@@ -3,6 +3,7 @@ import './globals.css'
 import Nav from '@/components/site/nav'
 import Footer from '@/components/site/footer'
 import StickyCTA from '@/components/site/sticky-cta'
+import SiteChrome from '@/components/site/site-chrome'
 import Analytics from '@/components/site/analytics'
 import { SITE } from '@/lib/site-config'
 import { orgSchema, websiteSchema, JsonLd } from '@/components/seo/schemas'
@@ -76,10 +77,12 @@ export default function RootLayout({ children }) {
       </head>
       <body className="font-sans antialiased bg-background text-heading selection:bg-highlight selection:text-heading">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
-        <Nav />
+        <SiteChrome><Nav /></SiteChrome>
         <div id="main">{children}</div>
-        <Footer />
-        <StickyCTA />
+        <SiteChrome>
+          <Footer />
+          <StickyCTA />
+        </SiteChrome>
         <Analytics />
       </body>
     </html>

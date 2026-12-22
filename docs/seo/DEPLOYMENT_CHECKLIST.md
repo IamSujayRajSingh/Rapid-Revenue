@@ -37,7 +37,7 @@ Expected: build passes (67 static pages), smoke test reports 0 failures. Open `h
 
 - [ ] Custom domains: `www.therapidrevenue.in` **and** `therapidrevenue.in` attached to the Worker.
 - [ ] Always Use HTTPS on.
-- [ ] Optional build variables (if chosen): `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`, `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Leave unset otherwise.
+- [ ] Optional build variables (if chosen): `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`, `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Leave unset otherwise.
 - [ ] `ADMIN_PASSWORD` secret still set (unchanged).
 
 ## 5. After the build deploys

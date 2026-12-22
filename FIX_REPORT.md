@@ -1,6 +1,6 @@
 # Local Website Repair Report
 
-Last updated: 2026-11-20. Latest work: Premium Blue Soft UI colour update (see final section).
+Last updated: 2026-12-09. Latest work: Kolkata office contact details (see final section).
 Machine: Windows 11, Node.js 26.13.1, Git 2.56. No secret values
 appear in this report.
 
@@ -558,3 +558,31 @@ Local, uncommitted work on branch `seo/topical-authority` (created from `codex/p
 The owner asked for all 13 draft articles to be published. Each now has `status: 'published'`, `published: '2026-12-09'` and a `reviewStatus` saying it was published without a founder fact-check (`reviewedBy` is not set). The sitemap now falls back to `published` when an article has no `updated` date. SEO docs, the roadmap and `content-inventory.csv` were updated to match.
 
 Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs --inbound` found 0 broken links and gave every article at least 3 in-body inbound links. `seo-audit-html.cjs` found no duplicate titles or descriptions and no JSON-LD errors; all 23 articles are `index, follow` with BlogPosting schema, in the sitemap (lastmod 2026-12-09) and in llms.txt. The only remaining title warnings are four legacy posts over 60 characters, which were not changed. The articles go live only when PR 3 is merged into `main`. The PR's Cloudflare Workers Builds check failed on the previous push; a clean checkout builds locally, so the cause still needs the Cloudflare build log.
+
+## Kolkata office contact details (2026-12-09)
+
+- The business location was set to Bengaluru in the contact page, footer, FAQ and Organization structured data. `lib/site-config.js` now supplies the Kolkata postal address and the formatted phone number to each surface. The existing phone and WhatsApp links use the same number.
+- Updated `app/contact/page.js`, `app/faq/page.js`, `app/llms.txt/route.js`, `components/site/footer.js` and `components/seo/schemas.js`. The contact page replaces the map placeholder with a Google Maps search link for the supplied address. The footer displays the full address and clickable phone site-wide.
+- `yarn build` passed after pointing `TEMP`, `TMP` and `XDG_CONFIG_HOME` to writable paths for the local Windows sandbox. Local cache setup used `yarn opennextjs-cloudflare populateCache local`. No repository configuration changes were needed for either command.
+- `node scripts/seo-link-check.cjs .` reported zero broken internal links across 74 pages. `node scripts/seo-audit-html.cjs .` reported zero JSON-LD errors. Local assertions confirmed the new address and phone in all 74 rendered footers, the contact and FAQ page content, Organization and FAQ structured data, and `/llms.txt`. The local Worker returned the new details on seven sampled routes. `scripts/seo-smoke.cjs` passed all 304 checks against the local Worker using Wrangler's programmatic local API.
+- No additional user setup is required. Verification used baseline `0f389b2`, whose source tree matches the merged `main` baseline `3147c88`. Pushing the update to `main` uses the repository's standard Cloudflare deployment workflow.
+
+## Anti-RTO Engine link (2026-12-23)
+
+- Replaced the old Anti-RTO Engine URL (`https://therapidrevenue.in/are`, recorded as a 404 in the earlier audit) with the owner-supplied `https://lp.therapidrevenue.in/anti-rto-engine` in `lib/site-config.js` (both buttons on `/anti-rto`) and `lib/data/resource-seed.js` (resource library entry). The new URL returned HTTP 200.
+
+## Meta ads landing page `/growth-call` (2026-12-23)
+
+- New `noindex` page for paid traffic: `app/growth-call/page.js` and `components/growth-call/` (spend calculator, inline Calendly calendar, mobile button, styles). Not in the sitemap or `/llms.txt`. The new `components/site/site-chrome.js`, used in `app/layout.js`, hides the site menu, footer, floating buttons and exit popup on this route only.
+- UTM tags on the incoming ad link are passed to Calendly. Completed bookings send `strategy_call_booked` through the existing analytics helper, which does nothing until GA4 or GTM is configured. No Meta Pixel is installed.
+- Offer facts come from the owner's 2026-12-23 brief: ₹20,000 to ₹30,000 a month excluding ad spend, and over $70 million in ad spend managed.
+- **Owner to resolve:** the site elsewhere states "From ₹35,000/month, minimum three months" (`lib/data/founder.js`) and "₹150Cr+ ad spend managed" (`app/page.js`).
+- Checks: `yarn build:next` passed (75 pages); `seo-link-check.cjs` found 0 broken links; `seo-audit-html.cjs` found no duplicate titles or JSON-LD errors. In headless Edge the calendar loaded and resized on desktop and phone sizes, there was no sideways overflow at 320, 390 or 768 px, and the mobile button reached the calendar. No test booking was made. Not run: `yarn build` (Worker) and `seo-smoke.cjs`.
+
+### Meta Pixel on `/growth-call` (2026-12-23)
+
+- Added `lib/meta-pixel.js` and `components/growth-call/pixel-consent.js`. The Pixel loads on this route only, and only after the visitor accepts, because the published Cookies Policy says marketing cookies are used with consent. It sends `PageView`, then `Schedule` when Calendly reports a completed booking. Automatic click and page-content collection is turned off.
+- **Pixel ID:** the default is `1565572978966787` ("The Rapid Revenue" dataset, supplied by the owner and confirmed read-only in the Rapid Revenue ad account). It runs only on `therapidrevenue.in` hosts. No Cloudflare variable is needed; `NEXT_PUBLIC_META_PIXEL_ID` overrides it.
+- Checks: `yarn build` passed with a dummy ID. `seo-smoke.cjs` against the local Worker passed all 304 checks. Headless Edge at phone and desktop sizes, with Facebook requests blocked, confirmed: nothing loads before a choice or after Decline; Accept queues `PageView`; a simulated Calendly booking queues `Schedule`; a message from another origin is ignored; `/about` never loads the Pixel. Delivery to Meta and a real booking are untested.
+- **Conversion event:** `Schedule` (`content_name: Free strategy call`), sent once Calendly confirms the booking. No click- or URL-based event rule was created in Meta, because it would count visitors who did not book.
+- **Recheck with the real ID:** `yarn build` passed. With `www.therapidrevenue.in` mapped to the local Worker and Facebook blocked, consent, `PageView` and `Schedule` behaved as above. On localhost the consent bar does not appear. `seo-smoke.cjs` passed 304 of 304, and the link and HTML audits are clean. Nothing was created or changed in Meta.

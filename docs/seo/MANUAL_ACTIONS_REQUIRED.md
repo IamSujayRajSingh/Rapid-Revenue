@@ -5,7 +5,7 @@ Nothing below was done automatically. Ordered by priority.
 ## A. Decisions and verification (before deploying)
 
 1. **Broken CTAs (critical).** Provide working URLs for:
-   - Anti-RTO Engine: `https://therapidrevenue.in/are` returns 404 (`SITE.antiRto` in `lib/site-config.js`).
+   - Anti-RTO Engine: resolved 2026-12-23. `SITE.antiRto` now points to `https://lp.therapidrevenue.in/anti-rto-engine` (returns 200).
    - Profit Engineering Sprint: `https://lp1.therapidrevenue.in/profit-engineering-sprint` does not resolve (`SITE.sprint`). Either create the DNS record/page or give a new URL.
 2. **Unverified claims.** Confirm with evidence, correct or remove:
    - Home hero stats: 120+ brands scaled, ₹150Cr+ ad spend managed, 8+ years experience, ₹500Cr+ revenue influenced (`app/page.js`). "8+ years" conflicts with a 2019 graduation.
