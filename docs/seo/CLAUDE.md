@@ -104,10 +104,9 @@ exist fail the build; links to drafts render as plain text until the draft is pu
 - **Do not repeat** these unverified site claims in new content: "120+ brands", "₹150Cr+",
   "India's Leading", "100+ brands", the six `/case-studies/*` results, or 6-month minimums. See
   `docs/seo/website-seo-audit.md` (A1–A7).
-- Offers and prices must match `ENGAGEMENTS` in `lib/data/founder.js`:
-  Single Problem Fix ₹9,999 one-time; Done-for-You Growth Partnership from ₹35,000/month
-  (₹50,000 with creative, or 10% of ad spend, whichever is higher; 3-month minimum);
-  12-Week Founder Consultation Program ₹1,20,000. If prices change, change them there only.
+- Offers must match `ENGAGEMENTS` in `lib/data/founder.js`: Single Problem Fix (one-time);
+  Done-for-You Growth Partnership (3-month minimum); 12-Week Founder Consultation Program.
+  Do not publish fee amounts anywhere on the site: the owner removed them on 2026-12-23.
 
 ## 7. Conversion mapping
 

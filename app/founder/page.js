@@ -296,7 +296,7 @@ export default function FounderPage() {
                 <p className="mt-2 text-[13px] text-body first-letter:uppercase">{e.cadence}</p>
                 <p className="mt-5 text-[15px] text-body leading-relaxed">{e.summary}</p>
                 <ul className="mt-6 space-y-2.5 text-[14px] text-heading">
-                  {e.points.filter(p => !/₹|% of managed/.test(p)).map(p => <li key={p} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{p}</li>)}
+                  {e.points.map(p => <li key={p} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{p}</li>)}
                 </ul>
                 <a href={SITE.calendly} target="_blank" rel="noopener" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[14px] font-medium transition ${e.featured ? 'bg-primary text-primary-foreground hover:bg-primary-hover' : 'glass hover:bg-secondary'}`}>
                   Book a Strategy Call<ArrowRight className="h-4 w-4" aria-hidden="true" />

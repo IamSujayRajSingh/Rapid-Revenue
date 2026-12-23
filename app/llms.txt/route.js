@@ -38,7 +38,7 @@ export function GET() {
     ...SERVICES.map(s => `- [${s.title}](${absoluteUrl(`/services/${s.slug}`)}): ${s.tagline}`),
     '',
     '## Engagement options',
-    ...ENGAGEMENTS.map(e => `- ${e.name}: ${e.price} (${e.cadence}). ${e.summary}`),
+    ...ENGAGEMENTS.map(e => `- ${e.name} (${e.cadence}). ${e.summary}`),
     '',
     '## Guides',
     ...BLOGS.map(b => `- [${b.title}](${absoluteUrl(`/blog/${b.slug}`)}): ${b.excerpt}`),

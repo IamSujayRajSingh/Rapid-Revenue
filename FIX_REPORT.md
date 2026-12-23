@@ -628,4 +628,5 @@ Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs -
 
 ## Founder page pricing removed 2026-12-23
 
-- `app/founder/page.js`: engagement cards no longer show the price or the price-based bullet points; the footnote now says pricing is confirmed in writing. `ENGAGEMENTS` data is unchanged because service pages, blog offers and `llms.txt` still use it.
+- `app/founder/page.js`: engagement cards no longer show the price or the price-based bullet points; the footnote now says pricing is confirmed in writing. Published in `1e43a67`.
+- Follow-up, all remaining fees: removed from the `ENGAGEMENTS` data, service pages, their cost FAQs, the blog offer box and `llms.txt`. Rupee figures in articles are worked examples, not fees, and stay.
