@@ -121,15 +121,7 @@
 .mobileCta { position: fixed; inset: auto 0 0; z-index: 40; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--ink); }
 .mobileCta .button { display: block; padding-block: 15px; }
 
-.consent { position: fixed; inset: auto 0 0; z-index: 50; display: grid; gap: 12px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgb(0 0 0 / .14); font-size: .9rem; line-height: 1.45; }
-.consent a { text-decoration: underline; text-underline-offset: 3px; }
-.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.consent button { padding: 11px 20px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; }
-.consent button:hover { background: #eef1f4; }
-.consent :focus-visible { outline-color: var(--ink); }
-
 @media (min-width: 640px) {
-  .consent { inset: auto 24px 24px auto; width: 380px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
   .included { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {

@@ -630,3 +630,9 @@ Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs -
 
 - `app/founder/page.js`: engagement cards no longer show the price or the price-based bullet points; the footnote now says pricing is confirmed in writing. Published in `1e43a67`.
 - Follow-up, all remaining fees: removed from the `ENGAGEMENTS` data, service pages, their cost FAQs, the blog offer box and `llms.txt`. Rupee figures in articles are worked examples, not fees, and stay.
+
+## Cookie prompt removed 2026-12-23
+
+- At the owner's request `/growth-call` no longer asks for cookie consent (the only prompt on the site). The Meta Pixel now starts when that page opens, and bookings are reported to Meta for every visitor except those who had pressed Decline before.
+- `/cookies` no longer promises consent for marketing cookies; it now describes the Meta Pixel, live chat and Calendly, and how to opt out. The chat button moved down into the space the prompt used.
+- Open: whether opt-in consent is needed for the site's visitors (for example under India's DPDP Act) is for the owner to confirm with a legal adviser.

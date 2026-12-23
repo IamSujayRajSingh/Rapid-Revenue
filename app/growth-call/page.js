@@ -5,7 +5,7 @@ import Logo from '@/components/site/logo'
 import FounderPhoto from '@/components/founder/founder-photo'
 import SpendCheck from '@/components/growth-call/spend-check'
 import Booking from '@/components/growth-call/booking'
-import PixelConsent from '@/components/growth-call/pixel-consent'
+import LoadPixel from '@/components/growth-call/load-pixel'
 import MobileCta from '@/components/growth-call/mobile-cta'
 import s from '@/components/growth-call/growth-call.module.css'
 import { SITE } from '@/lib/site-config'
@@ -261,7 +261,7 @@ export default function GrowthCallPage() {
       </footer>
 
       <MobileCta label={CTA} />
-      <PixelConsent />
+      <LoadPixel />
     </main>
   )
 }

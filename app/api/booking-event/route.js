@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic'
 
 const reply = (result, status = 200) => NextResponse.json({ result }, { status, headers: { 'Cache-Control': 'no-store' } })
 
-// Called by the /growth-call calendar after a completed booking, only when the visitor accepted
-// marketing cookies. The origin check stops other websites from calling it; it is not authentication.
+// Called by the /growth-call calendar after a completed booking, only when the Pixel was
+// started for that visitor. The origin check stops other websites from calling it; it is not authentication.
 export async function POST(request) {
   let origin
   try { origin = new URL(request.headers.get('origin')) } catch { return reply('forbidden', 403) }
@@ -15,7 +15,7 @@ export async function POST(request) {
 
   const body = await request.json().catch(() => null)
   const userAgent = request.headers.get('user-agent')
-  if (body?.consent !== true || typeof body.eventId !== 'string' || !EVENT_ID.test(body.eventId) || !userAgent) {
+  if (typeof body?.eventId !== 'string' || !EVENT_ID.test(body.eventId) || !userAgent) {
     return reply('invalid', 400)
   }
 

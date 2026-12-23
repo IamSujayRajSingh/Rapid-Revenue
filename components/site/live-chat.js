@@ -6,14 +6,14 @@ import Script from 'next/script'
 // Tawk.to live chat (owner's snippet). Left out of /admin so no third-party script runs beside the
 // admin password. It sits bottom left, away from the WhatsApp and booking buttons on the right, and
 // above the booking bar on phones. /growth-call has its booking button on the left, so there it sits
-// on the right, above the cookie bar.
+// on the right, above the booking bar on phones.
 const SITE_POSITION = {
   desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
   mobile: { position: 'bl', xOffset: 12, yOffset: 90 },
 }
 const LANDING_POSITION = {
-  desktop: { position: 'br', xOffset: 20, yOffset: 176 },
-  mobile: { position: 'br', xOffset: 12, yOffset: 134 },
+  desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+  mobile: { position: 'br', xOffset: 12, yOffset: 90 },
 }
 
 export default function LiveChat() {
