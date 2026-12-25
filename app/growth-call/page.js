@@ -12,14 +12,13 @@ import { SITE } from '@/lib/site-config'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 // Landing page for Meta lead-generation ads. Type and colours follow the ad creatives.
-// noindex: it is for paid traffic and should not compete with the service pages in search.
+// Indexable and listed in lib/seo/routes.js at the owner's request (2026-12-25).
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
 export const metadata = pageMetadata({
   title: 'Book Your Free Strategy Call',
   path: '/growth-call',
   description: 'Spending on ads without getting enough customers? Book a free 1:1 call and find out where your ad money is leaking and what to fix first.',
-  noindex: true,
 })
 
 const CTA = 'Book your free strategy call'

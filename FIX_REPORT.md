@@ -636,3 +636,10 @@ Checks: `yarn build:next` passed (74 pages, 71 indexable). `seo-link-check.cjs -
 - At the owner's request `/growth-call` no longer asks for cookie consent (the only prompt on the site). The Meta Pixel now starts when that page opens, and bookings are reported to Meta for every visitor except those who had pressed Decline before.
 - `/cookies` no longer promises consent for marketing cookies; it now describes the Meta Pixel, live chat and Calendly, and how to opt out. The chat button moved down into the space the prompt used.
 - Open: whether opt-in consent is needed for the site's visitors (for example under India's DPDP Act) is for the owner to confirm with a legal adviser.
+
+## `/growth-call` made indexable 2026-12-25
+
+- Cause of "not indexed": the page was launched on 2026-12-23 with a deliberate `noindex, follow` tag and left out of the sitemap. Confirmed on the live page. `robots.txt`, the canonical and the HTTP 200 response were fine.
+- At the owner's request: removed `noindex` in `app/growth-call/page.js` and added the route to `lib/seo/routes.js` (sitemap).
+- Checks: `yarn build:next` passed; built page is `index, follow` with a www self-canonical; sitemap has 72 URLs including this one; `seo-audit-html.cjs` found no duplicate titles or descriptions; `seo-link-check.cjs` found 0 broken links; `yarn build` (Worker) passed.
+- Pushed to `main` on 2026-12-25 with the owner's approval. Next, the owner requests indexing in Search Console. The only internal link to the page is on `/cookies`.
